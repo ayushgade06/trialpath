@@ -95,7 +95,7 @@ export function Results({ result, diagnosis, onOpen, flashIds, notice, onDismiss
       {rows.length > limit && <button className="btn btn-quiet more" onClick={() => setLimit((l) => l + PAGE)}>Show {Math.min(PAGE, rows.length - limit)} more of {nf(rows.length - limit)}</button>}
 
       <p className="disclaimer">
-        TrialPath helps prepare a conversation with an oncologist. It is not medical advice. "Likely eligible" means no rule we could read rules this person out; the trial team decides eligibility.
+        TrialPath helps prepare a conversation with an oncologist. It is not medical advice. "Likely eligible" means every rule we could read is met; many criteria are free text, and the trial team decides eligibility.
       </p>
       <CypherLog log={result.cypher} />
     </div>

@@ -8,7 +8,7 @@ import csv, functools, pathlib, re
 from dataclasses import dataclass, field
 
 LEX = pathlib.Path(__file__).parent / "lexicon"
-EXTRACTOR = "rules-v1"
+EXTRACTOR = "rules-v2"
 ECOG, BRAIN, MEASURABLE, LINES = ("ECOG performance status", "Brain metastases", "Measurable disease (RECIST)",
                                   "Prior lines of therapy")
 SETTING = "Disease setting"
@@ -28,7 +28,7 @@ COHORT = re.compile(r"\b(cohorts?\s*\d*|part \w{1,3}\b|arms? [a-z0-9]\b|dose[- ]
                     r"^\s*(?:\(?\w\)\s*)?[\w+/ -]{2,40}:\s|"
                     r"^\s*(?:for|in)\s+(?:patients|participants|subjects|the|\w+[- ]?(?:positive|negative|mutant))\b|:\s*$|"
                     # conditional subgroup rule: "Participants with X ... must have received Y" binds only that subgroup
-                    r"^\s*(?:participants|patients|subjects)\s+with\b[^.]{0,250}?\b(?:must|should)\s+(?:have\s+)?(?:been|received|had|progressed)\b", re.I)
+                    r"^\s*(?:participants|patients|subjects)\s+with\b[^.]{0,500}?\b(?:must|should)\s+(?:have\s+)?(?:been|received|had|progressed)\b", re.I)
 
 
 @dataclass
@@ -195,7 +195,8 @@ def lines(section: str, text: str) -> list[Rule]:
 
 # -- biomarkers ---------------------------------------------------------------------------------------------------
 POS = r"(?:positive|\+|pos\b|overexpress\w*|amplif\w*|mutat\w*|mutant|rearrange\w*|fusion|altered|alteration)"
-NEG = r"(?:negative|-(?!\w)|neg\b|wild[- ]type|wt\b|non-?mutant)"
+# a bare dash means negative ("ER-"), unless it separates the name from a positive word ("HR - positive")
+NEG = r"(?:negative|-(?!\w|\s*(?:positive|pos\b|\+))|neg\b|wild[- ]type|wt\b|non-?mutant)"
 
 
 def _status(text: str, name: str) -> str | None:
@@ -210,7 +211,7 @@ def _status(text: str, name: str) -> str | None:
         if re.match(r"\s*[-/ ]?(?:\(\w+\)\s*)?status\b", after, re.I) or re.search(r"\b(tests?|testing|assays?) for\s+$", before, re.I):
             continue
         # first polarity word within two words after the mention wins ("ALK rearrangement negative" -> negative)
-        pol = re.match(r"\s*[-/ ]?(?:\(\w+\)\s*)?(?:[\w/]+\s+){0,2}?(?:(" + NEG + r")|(" + POS + r"))", after, re.I)
+        pol = re.match(r"\s*[-/ ]?\s*(?:\(\w+\)\s*)?(?:[\w/]+\s+){0,2}?(?:(" + NEG + r")|(" + POS + r"))", after, re.I)
         if re.search(r"\b(no|without|negative for|absence of)\s+(?:known\s+|documented\s+|sensitizing\s+)?(?:\w+\s+){0,2}$", before, re.I):
             found.add("negative")
         elif pol:
@@ -246,7 +247,10 @@ def biomarkers(section: str, text: str) -> list[Rule]:
     drivers = [n for n in mentions if n in DRIVERS]
     if drivers and len(drivers) + len(OTHER_DRIVER.findall(text)) >= 2:
         # a driver-gene list ("negative for EGFR, ALK, ROS1"; "known EGFR mutation or ALK rearrangement"): one polarity for all
-        if re.search(r"\b(negative|wild[- ]type|no|not|without|absence|lack)\b", text, re.I):
+        # look for negation around the list itself, not anywhere in the sentence ("...not being chemoimmunotherapy")
+        spans = [mentions[n].span() for n in drivers]
+        near = text[max(0, min(a for a, _ in spans) - 40):max(b for _, b in spans) + 40]
+        if re.search(r"\b(negative|wild[- ]type|no|not|without|absence|lack)\b", near, re.I):
             st = "negative"
         elif section == "exclusion" and re.search(POS + r"|\bknown\b|presence|harbou?r", text, re.I):
             st = "positive"
@@ -295,10 +299,14 @@ def extract(section: str, text: str) -> list[Rule]:
     rules = []
     for f in EXTRACTORS:
         rules += f(section, text)
-    if COHORT.search(text):
-        for r in rules:
+    for r in rules:
+        if COHORT.search(text) or FRAGMENT.search(text) or (r.rel == "REQUIRES_PRIOR" and EXAMPLES.search(text)):
             r.confidence = min(r.confidence, 0.6)
     return rules
+
+
+FRAGMENT = re.compile(r"\b(?:or|and/or)\s*[,;:]?\s*$", re.I)  # one alternative of a list split across bullets
+EXAMPLES = re.compile(r"\b(?:including|such as|e\.g\.|for example|for instance)", re.I)  # drugs named as examples
 
 
 if __name__ == "__main__":

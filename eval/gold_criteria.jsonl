@@ -1,0 +1,200 @@
+{"id": "NCT06942234-I4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05805631-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07699328-I5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06245889-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06383767-I5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06567015-I10", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07549061-I11", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07360743-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}, {"index": 2, "verdict": "correct", "error_type": null, "reason": null}, {"index": 3, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "REQUIRES_STATE", "target": "Disease setting", "params": {"value": "metastatic"}}, {"rule": "CONSTRAINS", "target": "Prior lines of therapy", "params": {"max": 0}}], "note": "'In first-line therapy' read as no prior lines for advanced disease."}
+{"id": "NCT06116682-I9", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "REQUIRES_STATE", "target": "Disease setting", "params": {"value": "metastatic"}}], "note": null}
+{"id": "NCT06680596-I15", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06840886-I5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07122687-E5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": "Excluding other distant metastases implies non-metastatic, but stage III unresectable may qualify; not added."}
+{"id": "NCT05144698-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07311993-I2", "rules": [{"index": 0, "verdict": "wrong", "error_type": "other", "reason": "Non-exhaustive examples; any prior standard regimen qualifies, so requiring SG/T-DXd is wrong"}, {"index": 1, "verdict": "wrong", "error_type": "other", "reason": "Non-exhaustive examples; any prior standard regimen qualifies, so requiring SG/T-DXd is wrong"}], "missed": [{"rule": "CONSTRAINS", "target": "Prior lines of therapy", "params": {"min": 1}}], "note": null}
+{"id": "NCT04999761-I40", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05504707-E13", "rules": [{"index": 0, "verdict": "wrong", "error_type": "target", "reason": "About prior HER2-primed DC1 therapy, not HER2 biomarker status"}], "missed": [], "note": null}
+{"id": "NCT07239271-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06563999-I4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": "Only exon19del/L858R excluded; patients with uncommon EGFR mutations would be falsely excluded."}
+{"id": "NCT06709859-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05889247-I4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07937605-I1", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "REQUIRES_STATE", "target": "Disease setting", "params": {"value": "metastatic"}}], "note": null}
+{"id": "NCT07224464-I11", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07137416-I23", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "REQUIRES_BIOMARKER", "target": "HER2", "params": {"status": "negative"}}], "note": "HER2-ultralow (IHC 0 with staining) is within HER2-negative."}
+{"id": "NCT06508216-I9", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Prior PARP required only for gBRCA-mutated patients"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "Conditional clause; BRCA mutation not required for all"}], "missed": [], "note": null}
+{"id": "NCT06495515-E1", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05815173-I7", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06179160-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05275374-E1", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT04683679-E31", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07774520-I4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06497322-I1", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07590531-E9", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07362459-E5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06941142-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "wrong", "error_type": "polarity", "reason": "Text says HR-positive; extracted negative"}, {"index": 2, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "REQUIRES_BIOMARKER", "target": "Hormone receptor (ER/PR)", "params": {"status": "positive"}}], "note": null}
+{"id": "NCT07005583-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}, {"index": 2, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06784791-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07140016-I6", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06831955-E7", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "EXCLUDES_PRIOR", "target": "CTLA-4 inhibitor", "params": {}}], "note": null}
+{"id": "NCT06268652-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06735131-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05085028-E3", "rules": [{"index": 0, "verdict": "wrong", "error_type": "not_a_requirement", "reason": "Pembrolizumab is context; exclusion is about synchronous cancer"}], "missed": [], "note": null}
+{"id": "NCT05430399-I9", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Prior-line requirement is one of two alternatives for HR+ patients"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "'For HR+ patients' conditions a subgroup; HR+ not required of all"}], "missed": [], "note": null}
+{"id": "NCT07802626-E6", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "EXCLUDES_PRIOR", "target": "PI3K inhibitor", "params": {}}], "note": null}
+{"id": "NCT06193525-I6", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Fragment ends with 'or'; TNBC is one alternative"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "Fragment ends with 'or'; TNBC is one alternative"}], "missed": [], "note": null}
+{"id": "NCT07264647-I7", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05469022-I8", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}, {"index": 2, "verdict": "correct", "error_type": null, "reason": null}, {"index": 3, "verdict": "correct", "error_type": null, "reason": null}, {"index": 4, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06141070-E3", "rules": [{"index": 0, "verdict": "wrong", "error_type": "polarity", "reason": "Excludes EGFR-positive, not EGFR-negative"}, {"index": 1, "verdict": "wrong", "error_type": "polarity", "reason": "Excludes ALK-positive, not ALK-negative"}, {"index": 2, "verdict": "wrong", "error_type": "polarity", "reason": "Excludes ROS1-positive, not ROS1-negative"}], "missed": [{"rule": "EXCLUDES_BIOMARKER", "target": "EGFR mutation", "params": {"status": "positive"}}, {"rule": "EXCLUDES_BIOMARKER", "target": "ALK rearrangement", "params": {"status": "positive"}}, {"rule": "EXCLUDES_BIOMARKER", "target": "ROS1 rearrangement", "params": {"status": "positive"}}], "note": null}
+{"id": "NCT07088263-I4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05142189-E6", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Fragment of an exception for brain lesions; does not exclude all brain metastases"}], "missed": [], "note": null}
+{"id": "NCT06568939-I7", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07596212-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06066138-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT04969315-I10", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06754930-I7", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07072156-I1", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06962189-I4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06198907-I13", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "CONSTRAINS", "target": "Prior lines of therapy", "params": {"max": 0}}], "note": null}
+{"id": "NCT06842472-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07318805-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT04736589-E6", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06956001-I15", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05503797-E11", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "EXCLUDES_PRIOR", "target": "BRAF inhibitor", "params": {}}, {"rule": "EXCLUDES_PRIOR", "target": "ERK inhibitor", "params": {}}], "note": null}
+{"id": "NCT05724004-I2", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Ends with 'OR'; Stage IV is one alternative"}], "missed": [], "note": null}
+{"id": "NCT04332588-I5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07330596-E4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06688656-I6", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07111520-I4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06480513-I1", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "REQUIRES_BIOMARKER", "target": "Hormone receptor (ER/PR)", "params": {"status": "positive"}}], "note": null}
+{"id": "NCT05020860-E5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05417594-I62", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07796880-I6", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07554573-I26", "rules": [{"index": 0, "verdict": "wrong", "error_type": "not_a_requirement", "reason": "Background statement about ER/PgR+ DCIS, not an eligibility requirement"}], "missed": [{"rule": "EXCLUDES_PRIOR", "target": "SERM", "params": {}}, {"rule": "EXCLUDES_PRIOR", "target": "SERD", "params": {}}, {"rule": "EXCLUDES_PRIOR", "target": "Aromatase inhibitor", "params": {}}], "note": "Exclusion is for oral endocrine therapy taken before DCIS diagnosis."}
+{"id": "NCT06176261-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06596018-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05234307-E5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07060807-I8", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06104085-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06637306-I8", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06764940-E2", "rules": [{"index": 0, "verdict": "wrong", "error_type": "threshold", "reason": "Only lesions needing immediate local therapy; should be active, not any"}], "missed": [{"rule": "EXCLUDES_STATE", "target": "Brain metastases", "params": {"value": "active"}}], "note": null}
+{"id": "NCT07416994-I4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07354022-E3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07649200-E6", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07591090-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07943325-E1", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06418594-I5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "REQUIRES_STATE", "target": "Disease setting", "params": {"value": "metastatic"}}], "note": null}
+{"id": "NCT06828757-I5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07274384-I11", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": "Phrased as scan availability, but presupposes measurable disease."}
+{"id": "NCT04105270-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07950332-I6", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05172518-I5", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06928389-E4", "rules": [{"index": 0, "verdict": "wrong", "error_type": "target", "reason": "PD-1/PD-L1 inhibitors are exempt; whole ICI class too broad"}], "missed": [], "note": null}
+{"id": "NCT07826052-I1", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "REQUIRES_BIOMARKER", "target": "Hormone receptor (ER/PR)", "params": {"status": "positive"}}], "note": null}
+{"id": "NCT07405190-E3", "rules": [{"index": 0, "verdict": "wrong", "error_type": "not_a_requirement", "reason": "Ivonescimab is the study drug; criterion is about bleeding risk"}], "missed": [], "note": null}
+{"id": "NCT07419880-I4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05176483-E1", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Applies to expansion cohorts only, with cohort exceptions"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "Applies to expansion cohorts only, with cohort exceptions"}], "missed": [{"rule": "EXCLUDES_PRIOR", "target": "zanzalintinib", "params": {}}], "note": null}
+{"id": "NCT05563220-E40", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06518837-E3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": "TNBC also excluded; not expressible as a single-biomarker rule."}
+{"id": "NCT07857226-I13", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT04437160-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07256964-I4", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Heading only; may define one cohort"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "Heading only; may define one cohort"}], "missed": [], "note": null}
+{"id": "NCT06461156-E4", "rules": [{"index": 0, "verdict": "wrong", "error_type": "target", "reason": "Only fourth-generation EGFR TKIs excluded, not all EGFR TKIs"}], "missed": [{"rule": "EXCLUDES_PRIOR", "target": "Fourth-generation EGFR TKI", "params": {}}], "note": null}
+{"id": "NCT06773507-E5", "rules": [{"index": 0, "verdict": "wrong", "error_type": "not_a_requirement", "reason": "Washout window, not a lifetime exclusion"}], "missed": [], "note": null}
+{"id": "NCT07608159-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "CONSTRAINS", "target": "Prior lines of therapy", "params": {"max": 0}}], "note": null}
+{"id": "NCT07743190-I21", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Condition only for multifocal/multicentric disease"}], "missed": [], "note": null}
+{"id": "NCT06222489-E12", "rules": [{"index": 0, "verdict": "wrong", "error_type": "not_a_requirement", "reason": "EGFR TKI is exempt from a washout window"}], "missed": [], "note": null}
+{"id": "NCT06784193-I2", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Part 1A only"}], "missed": [], "note": null}
+{"id": "NCT07189702-I1", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Endometrial cancer patients need not be metastatic"}], "missed": [], "note": null}
+{"id": "NCT04553770-E5", "rules": [{"index": 0, "verdict": "wrong", "error_type": "not_a_requirement", "reason": "Prior tamoxifen for DCIS is explicitly allowed"}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}, {"index": 2, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "EXCLUDES_PRIOR", "target": "Chemotherapy", "params": {}}], "note": null}
+{"id": "NCT06961955-I14", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06750185-I7", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Part B1 2L subgroup only"}], "missed": [], "note": null}
+{"id": "NCT07554859-I7", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT04557449-I12", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07377916-I2", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06555068-E5", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Only for the HRS-6209 plus fulvestrant cohort"}], "missed": [], "note": null}
+{"id": "NCT06199895-I1", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "REQUIRES_STATE", "target": "Disease setting", "params": {"value": "metastatic"}}], "note": null}
+{"id": "NCT06291064-I7", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05142189-I27", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Exempt if not a PD-1/PD-L1 candidate"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "Exempt if not a platinum candidate"}, {"index": 2, "verdict": "wrong", "error_type": "not_a_requirement", "reason": "Prior CTLA-4 therapy is permitted, not required"}], "missed": [], "note": null}
+{"id": "NCT05940116-I4", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Cohort A only"}], "missed": [], "note": null}
+{"id": "NCT07681297-I46", "rules": [{"index": 0, "verdict": "wrong", "error_type": "target", "reason": "Limit is on palliative chemotherapy lines, not all prior lines"}], "missed": [], "note": null}
+{"id": "NCT06427226-E2", "rules": [{"index": 0, "verdict": "wrong", "error_type": "not_a_requirement", "reason": "Only within last 6 months; washout window"}], "missed": [], "note": null}
+{"id": "NCT06150664-I24", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Cohort 2 only"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "Cohort 2 only"}], "missed": [], "note": null}
+{"id": "NCT06120283-I4", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Fulvestrant not excluded; text is fulvestrant-combination cohort"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "CDK4/6-naive only for letrozole cohorts"}, {"index": 2, "verdict": "wrong", "error_type": "scope", "reason": "Letrozole is a cohort's study drug, not a prior exclusion"}, {"index": 3, "verdict": "wrong", "error_type": "scope", "reason": "1-2 lines only for fulvestrant-combination cohort"}, {"index": 4, "verdict": "wrong", "error_type": "scope", "reason": "Phase 1b fulvestrant cohort only"}, {"index": 5, "verdict": "wrong", "error_type": "scope", "reason": "Phase 1b fulvestrant cohort only"}], "missed": [], "note": null}
+{"id": "NCT05795101-E23", "rules": [{"index": 0, "verdict": "wrong", "error_type": "not_a_requirement", "reason": "About hydroxychloroquine timing before study T-DXd"}], "missed": [], "note": null}
+{"id": "NCT07957586-I6", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "PARP required only for gBRCA carriers"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "BRCA mutation not required for all"}], "missed": [], "note": null}
+{"id": "NCT07021261-I8", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT05846789-I12", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "'For patients with' conditions a subgroup"}, {"index": 1, "verdict": "wrong", "error_type": "polarity", "reason": "Text says ER-positive; extracted negative, also conditional"}], "missed": [], "note": null}
+{"id": "NCT04020575-I8", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Only for HER2-positive patients; needs >=3 HER2 therapies"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "Only for HER2-positive patients; needs >=3 HER2 therapies"}], "missed": [], "note": null}
+{"id": "NCT06892548-I4", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Part 2 cohorts 1A/1B only"}, {"index": 1, "verdict": "wrong", "error_type": "scope", "reason": "Part 2 cohorts 1A/1B only"}], "missed": [], "note": null}
+{"id": "NCT07685197-E4", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}, {"index": 1, "verdict": "wrong", "error_type": "target", "reason": "All ADCs too broad; only TROP2 or topo-I payload agents excluded"}], "missed": [{"rule": "EXCLUDES_PRIOR", "target": "TROP2-targeted agent", "params": {}}, {"rule": "EXCLUDES_PRIOR", "target": "Topoisomerase I inhibitor", "params": {}}], "note": null}
+{"id": "NCT07297667-I11", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07414927-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [{"rule": "REQUIRES_PRIOR", "target": "EGFR TKI", "params": {}}], "note": null}
+{"id": "NCT06562192-I7", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Only for MSI-H/dMMR patients, with ineligibility exception"}], "missed": [{"rule": "REQUIRES_STATE", "target": "Disease setting", "params": {"value": "metastatic"}}], "note": "Colorectal trial."}
+{"id": "NCT04165070-E24", "rules": [{"index": 0, "verdict": "wrong", "error_type": "not_a_requirement", "reason": "Hypersensitivity to monoclonal antibodies"}], "missed": [], "note": null}
+{"id": "NCT06380348-E3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT07109531-I3", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT04613596-I3", "rules": [{"index": 0, "verdict": "wrong", "error_type": "scope", "reason": "Phase 3 only"}], "missed": [], "note": null}
+{"id": "NCT07358377-I4", "rules": [{"index": 0, "verdict": "wrong", "error_type": "other", "reason": "OR-ed alternatives; HER2-negative not required alone"}, {"index": 1, "verdict": "wrong", "error_type": "other", "reason": "OR-ed alternatives; HR-positive not required alone"}], "missed": [], "note": null}
+{"id": "NCT07162519-I6", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT06330064-I43", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT04267848-I7", "rules": [{"index": 0, "verdict": "correct", "error_type": null, "reason": null}], "missed": [], "note": null}
+{"id": "NCT04348747-E19", "rules": [], "missed": [], "note": null}
+{"id": "NCT06552091-E8", "rules": [], "missed": [], "note": null}
+{"id": "NCT07198724-I19", "rules": [], "missed": [], "note": null}
+{"id": "NCT07754123-E3", "rules": [], "missed": [], "note": null}
+{"id": "NCT07912268-E10", "rules": [], "missed": [], "note": null}
+{"id": "NCT07122713-E2", "rules": [], "missed": [], "note": null}
+{"id": "NCT07459673-E3", "rules": [], "missed": [], "note": null}
+{"id": "NCT07782086-E27", "rules": [], "missed": [], "note": null}
+{"id": "NCT04802759-E5", "rules": [], "missed": [], "note": null}
+{"id": "NCT07933055-E19", "rules": [], "missed": [], "note": null}
+{"id": "NCT07298148-E2", "rules": [], "missed": [{"rule": "EXCLUDES_BIOMARKER", "target": "ALK rearrangement", "params": {"status": "positive"}}, {"rule": "EXCLUDES_BIOMARKER", "target": "ROS1 rearrangement", "params": {"status": "positive"}}, {"rule": "EXCLUDES_BIOMARKER", "target": "KRAS G12C", "params": {"status": "positive"}}], "note": "RET, BRAF, NTRK, MET, other KRAS drivers also excluded; no target names."}
+{"id": "NCT04389281-E35", "rules": [], "missed": [], "note": null}
+{"id": "NCT07245069-E3", "rules": [], "missed": [], "note": "Unclear whether any prior chemotherapy or only chest-directed treatment is excluded."}
+{"id": "NCT05720260-I4", "rules": [], "missed": [{"rule": "REQUIRES_PRIOR", "target": "Endocrine therapy", "params": {}}], "note": null}
+{"id": "NCT04824014-I8", "rules": [], "missed": [], "note": null}
+{"id": "NCT07353437-E4", "rules": [], "missed": [{"rule": "CONSTRAINS", "target": "Prior lines of therapy", "params": {"max": 0}}], "note": null}
+{"id": "NCT07618793-E13", "rules": [], "missed": [], "note": null}
+{"id": "NCT04968964-I3", "rules": [], "missed": [], "note": null}
+{"id": "NCT06150664-I2", "rules": [], "missed": [{"rule": "REQUIRES_STATE", "target": "Disease setting", "params": {"value": "metastatic"}}], "note": null}
+{"id": "NCT06531486-I26", "rules": [], "missed": [], "note": "Items look like exclusions (prior ATR/CHK1 therapy) despite inclusion section; left unlabelled."}
+{"id": "NCT07689721-I4", "rules": [], "missed": [], "note": null}
+{"id": "NCT05642572-I12", "rules": [], "missed": [], "note": null}
+{"id": "NCT06377852-E9", "rules": [], "missed": [], "note": null}
+{"id": "NCT06720987-I1", "rules": [], "missed": [], "note": null}
+{"id": "NCT07951463-E13", "rules": [], "missed": [], "note": null}
+{"id": "NCT04278469-E4", "rules": [], "missed": [], "note": "Neoadjuvant chemotherapy excluded; no matching neoadjuvant-specific target."}
+{"id": "NCT07146230-E34", "rules": [], "missed": [], "note": null}
+{"id": "NCT07743632-I7", "rules": [], "missed": [], "note": null}
+{"id": "NCT06559540-E7", "rules": [], "missed": [], "note": null}
+{"id": "NCT07382726-E1", "rules": [], "missed": [], "note": null}
+{"id": "NCT07410234-E5", "rules": [], "missed": [{"rule": "EXCLUDES_PRIOR", "target": "Cancer vaccine", "params": {}}], "note": null}
+{"id": "NCT06492759-I33", "rules": [], "missed": [], "note": null}
+{"id": "NCT06908928-E17", "rules": [], "missed": [], "note": null}
+{"id": "NCT07094204-E3", "rules": [], "missed": [], "note": null}
+{"id": "NCT06669117-E9", "rules": [], "missed": [], "note": null}
+{"id": "NCT04819243-I40", "rules": [], "missed": [], "note": null}
+{"id": "NCT06784791-E42", "rules": [], "missed": [], "note": null}
+{"id": "NCT06475755-E12", "rules": [], "missed": [], "note": null}
+{"id": "NCT07003074-I4", "rules": [], "missed": [], "note": null}
+{"id": "NCT07140172-E6", "rules": [], "missed": [], "note": null}
+{"id": "NCT06950086-E7", "rules": [], "missed": [], "note": null}
+{"id": "NCT07890493-E12", "rules": [], "missed": [], "note": null}
+{"id": "NCT07177950-I3", "rules": [], "missed": [], "note": null}
+{"id": "NCT07888075-E3", "rules": [], "missed": [], "note": null}
+{"id": "NCT05735080-I10", "rules": [], "missed": [], "note": null}
+{"id": "NCT06365788-I10", "rules": [], "missed": [], "note": "Requires >=1 prior advanced-setting regimen unless contraindicated; exception blocks a universal rule."}
+{"id": "NCT06492759-E19", "rules": [], "missed": [], "note": null}
+{"id": "NCT07207395-E18", "rules": [], "missed": [], "note": null}
+{"id": "NCT06616584-I17", "rules": [], "missed": [], "note": null}
+{"id": "NCT06335355-I6", "rules": [], "missed": [], "note": null}
+{"id": "NCT07164313-I3", "rules": [], "missed": [{"rule": "REQUIRES_STATE", "target": "Disease setting", "params": {"value": "metastatic"}}], "note": null}
+{"id": "NCT05846789-I10", "rules": [], "missed": [], "note": null}
+{"id": "NCT07646106-I5", "rules": [], "missed": [{"rule": "REQUIRES_STATE", "target": "Disease setting", "params": {"value": "metastatic"}}], "note": "Measurable requirement may apply only to the metastatic branch."}
+{"id": "NCT06632262-E1", "rules": [], "missed": [{"rule": "EXCLUDES_PRIOR", "target": "FGFR inhibitor", "params": {}}], "note": null}
+{"id": "NCT07400523-E13", "rules": [], "missed": [], "note": null}
+{"id": "NCT04777084-E7", "rules": [], "missed": [], "note": null}
+{"id": "NCT07414953-E13", "rules": [], "missed": [], "note": null}
+{"id": "NCT05940116-E16", "rules": [], "missed": [], "note": null}
+{"id": "NCT06827613-I5", "rules": [], "missed": [{"rule": "EXCLUDES_STATE", "target": "Brain metastases", "params": {"value": "active"}}], "note": null}
+{"id": "NCT05128734-I8", "rules": [], "missed": [{"rule": "REQUIRES_STATE", "target": "Measurable disease (RECIST)", "params": {"value": "yes"}}], "note": "Measurability defined as >=1 cm lesion, close to but not strictly RECIST."}

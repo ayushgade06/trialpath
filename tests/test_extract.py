@@ -41,6 +41,13 @@ HI = [
     ("inclusion", "Germline BRCA1/2 mutation", {("REQUIRES_BIOMARKER", "BRCA1/2 mutation", "positive")}),
     ("inclusion", "Histologically confirmed metastatic breast cancer", {("REQUIRES_STATE", "Disease setting", "metastatic")}),
     ("inclusion", "Stage II-III operable breast cancer", {("REQUIRES_STATE", "Disease setting", "early")}),
+    # gold-set regressions (eval/gold_criteria.jsonl)
+    ("inclusion", "Histologically or cytologically confirmed HR - positive, HER2 - negative advanced breast cancer.",
+     {("REQUIRES_BIOMARKER", "HER2", "negative"), ("REQUIRES_BIOMARKER", "Hormone receptor (ER/PR)", "positive"), ("REQUIRES_STATE", "Disease setting", "metastatic")}),
+    ("inclusion", "ER-, PR- and HER2- metastatic breast cancer",
+     {("REQUIRES_BIOMARKER", "HER2", "negative"), ("REQUIRES_BIOMARKER", "Hormone receptor (ER/PR)", "negative"), ("REQUIRES_STATE", "Disease setting", "metastatic")}),
+    ("exclusion", "Patients with EGFR+, ALK+, ROS1+ disease or any other genetic alteration that would result in a TKI based first line treatment (i.e. first line treatment not being chemoimmuno- or immunotherapy)",
+     {("EXCLUDES_BIOMARKER", "EGFR mutation", "positive"), ("EXCLUDES_BIOMARKER", "ALK rearrangement", "positive"), ("EXCLUDES_BIOMARKER", "ROS1 rearrangement", "positive")}),
 ]
 LOW = [  # qualifiers: must never be able to exclude
     ("exclusion", "Severe hypersensitivity reaction to prior anti-PD-1 therapy"),
@@ -51,6 +58,10 @@ LOW = [  # qualifiers: must never be able to exclude
     ("exclusion", "Patients currently receiving fulvestrant"),
     ("inclusion", "Participants with known deleterious BRCA mutations who achieved a response to platinum-based chemotherapy must have been treated with a PARP inhibitor as maintenance"),
     ("inclusion", "Participants with PSOC must have progressed on platinum-based therapy"),
+    ("inclusion", "Participants with known or suspected deleterious germline or somatic BRCA mutations (as determined by Food and Drug Administration [FDA]-approved test in a Clinical Laboratory Improvement Amendments [CLIA]-certified laboratory; or locally approved equivalent) and who achieved a complete or partial response to platinum-based chemotherapy must have been treated with a poly ADP-ribose polymerase (PARP) inhibitor as maintenance treatment."),
+    ("inclusion", "Stage IV NSCLC OR"),  # fragment of an alternative list
+    ("inclusion", "triple negative (ER<10%, PR<10% and HER2 negative), or"),
+    ("inclusion", "Progressed after at least one prior standard regimen (including, but not limited to: chemotherapy, sacituzumab govitecan, trastuzumab deruxtecan)."),
     ("exclusion", "Previously treated with any EGFR TKI other than lazertinib"),
     ("inclusion", "Cohort B: must have received prior platinum-based chemotherapy"),
     ("inclusion", "For ovarian cancer: must have progressed after platinum"),
