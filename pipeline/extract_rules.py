@@ -24,8 +24,11 @@ QUALIFIER = re.compile(
 # a rule inside a bullet about a sub-cohort or a different cancer applies only to some participants -> cap confidence
 COHORT = re.compile(r"\b(cohorts?\s*\d*|part \w{1,3}\b|arms? [a-z0-9]\b|dose[- ]escalation|dose[- ]expansion|ovarian|gastric|prostate|"
                     r"colorectal|melanoma|esophag\w*|endometri\w*|pancrea\w*|urothelial|bladder|head and neck|cervical|"
-                    r"small[- ]cell lung|sclc|mesothelioma|renal|hepatocellular|lymphoma|leuk\w*)\b|^\s*(?:\(?\w\)\s*)?[\w+/ -]{2,40}:\s|"
-                    r"^\s*(?:for|in)\s+(?:patients|participants|subjects|the|\w+[- ]?(?:positive|negative|mutant))\b|:\s*$", re.I)
+                    r"small[- ]cell lung|sclc|mesothelioma|renal|hepatocellular|lymphoma|leuk\w*|psoc|prroc|platinum[- ](?:sensitive|resistant))\b|"
+                    r"^\s*(?:\(?\w\)\s*)?[\w+/ -]{2,40}:\s|"
+                    r"^\s*(?:for|in)\s+(?:patients|participants|subjects|the|\w+[- ]?(?:positive|negative|mutant))\b|:\s*$|"
+                    # conditional subgroup rule: "Participants with X ... must have received Y" binds only that subgroup
+                    r"^\s*(?:participants|patients|subjects)\s+with\b[^.]{0,250}?\b(?:must|should)\s+(?:have\s+)?(?:been|received|had|progressed)\b", re.I)
 
 
 @dataclass

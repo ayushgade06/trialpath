@@ -1,5 +1,6 @@
 """TrialPath domain MCP server (stdio). Read-only tools that return verdicts with graph evidence paths, not prose."""
-import json, pathlib
+import asyncio, functools, json, pathlib
+from concurrent.futures import ThreadPoolExecutor
 from mcp.server.mcpserver import MCPServer
 from trialpath.matcher import DISCLAIMER, Matcher, ProfileError, as_json
 from trialpath.store import ROOT, Store, manifest
@@ -11,12 +12,22 @@ mcp = MCPServer("trialpath", instructions=(
     "(ClinicalTrials.gov snapshot) using a Relate graph. Verdicts are deterministic. Always relay the evidence path and "
     "the disclaimer; never call a trial 'eligible', only 'likely eligible'. Profile JSON schema: " + json.dumps(SCHEMA)))
 _matcher: Matcher | None = None
+# A Relate connection is thread-affine and the store file takes one connection per process,
+# so every tool runs on this single thread, which owns the only connection.
+_DB = ThreadPoolExecutor(max_workers=1, thread_name_prefix="relate")
 
 
 def matcher() -> Matcher:
     global _matcher
     _matcher = _matcher or Matcher()
     return _matcher
+
+
+def on_db_thread(fn):
+    @functools.wraps(fn)
+    async def run(*args, **kwargs):
+        return await asyncio.get_running_loop().run_in_executor(_DB, functools.partial(fn, *args, **kwargs))
+    return run
 
 
 def _envelope(payload: dict) -> dict:
@@ -36,6 +47,7 @@ def _summary(t) -> dict:
 
 
 @mcp.tool()
+@on_db_thread
 def find_trials(profile: dict, limit: int = 10, verdict: str | None = None) -> dict:
     """Rank recruiting trials for a patient profile. Returns the funnel counts and the top trials with verdict
     (LIKELY_ELIGIBLE | NEEDS_INFO | EXCLUDED), nearest-site km, criterion counts and, for exclusions, the criterion text
@@ -49,6 +61,7 @@ def find_trials(profile: dict, limit: int = 10, verdict: str | None = None) -> d
 
 
 @mcp.tool()
+@on_db_thread
 def explain_trial(nct_id: str, profile: dict) -> dict:
     """Explain one trial for a profile: every structured criterion with outcome (SATISFIED | UNKNOWN | VIOLATED),
     the original sentence, confidence, and the graph evidence path (e.g. patient → trastuzumab emtansine → Anti-HER2 ADC ← criterion).
@@ -70,6 +83,7 @@ def explain_trial(nct_id: str, profile: dict) -> dict:
 
 
 @mcp.tool()
+@on_db_thread
 def decisive_questions(profile: dict) -> dict:
     """The facts missing from the profile that decide the most NEEDS_INFO trials: what to ask the oncologist next."""
     try:
@@ -80,6 +94,7 @@ def decisive_questions(profile: dict) -> dict:
 
 
 @mcp.tool()
+@on_db_thread
 def search_trials(query: str, limit: int = 10) -> dict:
     """Full-text (BM25) search over trial titles and conditions in the snapshot, e.g. 'HER2-low antibody drug conjugate'."""
     if not query.strip():

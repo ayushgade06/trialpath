@@ -49,6 +49,8 @@ LOW = [  # qualifiers: must never be able to exclude
     ("exclusion", "Inability to swallow or absorb osimertinib"),
     ("exclusion", "Treatment with tamoxifen in the adjuvant setting"),
     ("exclusion", "Patients currently receiving fulvestrant"),
+    ("inclusion", "Participants with known deleterious BRCA mutations who achieved a response to platinum-based chemotherapy must have been treated with a PARP inhibitor as maintenance"),
+    ("inclusion", "Participants with PSOC must have progressed on platinum-based therapy"),
     ("exclusion", "Previously treated with any EGFR TKI other than lazertinib"),
     ("inclusion", "Cohort B: must have received prior platinum-based chemotherapy"),
     ("inclusion", "For ovarian cancer: must have progressed after platinum"),
