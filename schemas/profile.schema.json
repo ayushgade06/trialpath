@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TrialPath patient profile",
+  "type": "object",
+  "required": ["age", "sex", "conditions"],
+  "properties": {
+    "name": {"type": "string"},
+    "note": {"type": "string"},
+    "age": {"type": "number", "minimum": 0, "maximum": 120},
+    "sex": {"enum": ["FEMALE", "MALE"]},
+    "conditions": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "Condition ids (MeSH ids such as D001943)"},
+    "drugs": {"type": "array", "items": {"type": "string"}, "description": "Drug names from the TrialPath lexicon"},
+    "biomarkers": {"type": "object", "additionalProperties": {
+      "oneOf": [{"enum": ["positive", "negative", "low"]},
+                {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["positive", "negative", "low"]}, "value": {"type": "number"}}}]}},
+    "ecog": {"type": ["integer", "null"], "minimum": 0, "maximum": 4},
+    "prior_lines": {"type": ["integer", "null"], "minimum": 0, "maximum": 15},
+    "setting": {"enum": ["early", "metastatic", null]},
+    "measurable": {"enum": ["yes", "no", null]},
+    "brain_mets": {"enum": ["none", "treated_stable", "active", null]},
+    "city": {"type": ["string", "null"]},
+    "lat": {"type": ["number", "null"]},
+    "lon": {"type": ["number", "null"]},
+    "max_km": {"type": ["number", "null"], "minimum": 1}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Meera's mother",
+  "note": "Fictional persona. 61, HER2-positive metastatic breast cancer after trastuzumab and T-DM1.",
+  "age": 61, "sex": "FEMALE",
+  "conditions": ["D001943"],
+  "drugs": ["trastuzumab", "pertuzumab", "docetaxel", "trastuzumab emtansine"],
+  "biomarkers": {"HER2": "positive", "Hormone receptor (ER/PR)": "negative"},
+  "ecog": 1, "prior_lines": 2, "setting": "metastatic", "measurable": "yes", "brain_mets": null,
+  "city": "Pune", "max_km": null
+}

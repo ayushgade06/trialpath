@@ -1,0 +1,51 @@
+name,broader
+Anti-cancer therapy,
+Chemotherapy,Anti-cancer therapy
+Targeted therapy,Anti-cancer therapy
+Immunotherapy,Anti-cancer therapy
+Endocrine therapy,Anti-cancer therapy
+Radiopharmaceutical,Anti-cancer therapy
+Antibody-drug conjugate,Targeted therapy
+Taxane,Chemotherapy
+Anthracycline,Chemotherapy
+Platinum agent,Chemotherapy
+Antimetabolite,Chemotherapy
+Vinca alkaloid,Chemotherapy
+Alkylating agent,Chemotherapy
+Topoisomerase inhibitor,Chemotherapy
+Eribulin (microtubule inhibitor),Chemotherapy
+HER2-directed therapy,Targeted therapy
+Anti-HER2 monoclonal antibody,HER2-directed therapy
+Anti-HER2 ADC,HER2-directed therapy
+Anti-HER2 ADC,Antibody-drug conjugate
+HER2 tyrosine kinase inhibitor,HER2-directed therapy
+TROP2-directed ADC,Antibody-drug conjugate
+Topoisomerase I inhibitor payload ADC,Antibody-drug conjugate
+CDK4/6 inhibitor,Targeted therapy
+PI3K/AKT/mTOR pathway inhibitor,Targeted therapy
+PI3K inhibitor,PI3K/AKT/mTOR pathway inhibitor
+AKT inhibitor,PI3K/AKT/mTOR pathway inhibitor
+mTOR inhibitor,PI3K/AKT/mTOR pathway inhibitor
+PARP inhibitor,Targeted therapy
+Aromatase inhibitor,Endocrine therapy
+SERM,Endocrine therapy
+SERD,Endocrine therapy
+Oral SERD,SERD
+GnRH agonist,Endocrine therapy
+EGFR TKI,Targeted therapy
+1st/2nd-gen EGFR TKI,EGFR TKI
+3rd-gen EGFR TKI,EGFR TKI
+EGFR-directed antibody,Targeted therapy
+ALK inhibitor,Targeted therapy
+ROS1 inhibitor,Targeted therapy
+KRAS G12C inhibitor,Targeted therapy
+MET inhibitor,Targeted therapy
+RET inhibitor,Targeted therapy
+BRAF inhibitor,Targeted therapy
+MEK inhibitor,Targeted therapy
+NTRK inhibitor,Targeted therapy
+VEGF/VEGFR inhibitor,Targeted therapy
+Immune checkpoint inhibitor,Immunotherapy
+PD-1 inhibitor,Immune checkpoint inhibitor
+PD-L1 inhibitor,Immune checkpoint inhibitor
+CTLA-4 inhibitor,Immune checkpoint inhibitor

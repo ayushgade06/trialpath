@@ -1,0 +1,12 @@
+name,aliases
+HER2,her2|erbb2|her-2|her2/neu
+HER2-low,her2-low|her2 low
+Hormone receptor (ER/PR),hormone receptor|hr|er|pr|estrogen receptor|progesterone receptor|er/pr
+EGFR mutation,egfr
+ALK rearrangement,alk
+ROS1 rearrangement,ros1
+KRAS G12C,kras g12c|g12c
+PD-L1 expression,pd-l1
+BRCA1/2 mutation,brca|brca1|brca2|gbrca
+PIK3CA mutation,pik3ca
+ESR1 mutation,esr1

@@ -1,0 +1,33 @@
+[project]
+name = "trialpath"
+version = "0.1.0"
+description = "On-device, graph-explained clinical-trial eligibility navigator built on Relate by Neo4j"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+  "relate-db==1.5.0",
+  "typer>=0.12",
+  "rich>=13",
+  "mcp>=2,<3",
+  "jsonschema>=4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+trialpath = "trialpath.cli:app"
+trialpath-mcp = "trialpath.mcp_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["trialpath"]
+[tool.hatch.build.targets.wheel.force-include]
+"queries" = "trialpath/_queries"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,74 @@
+alias,class
+anti-her2 adc,Anti-HER2 ADC
+her2-directed adc,Anti-HER2 ADC
+her2-targeted adc,Anti-HER2 ADC
+her2 adc,Anti-HER2 ADC
+her2-targeting adc,Anti-HER2 ADC
+anti-her2 antibody-drug conjugate,Anti-HER2 ADC
+her2-directed antibody-drug conjugate,Anti-HER2 ADC
+her2-targeted antibody-drug conjugate,Anti-HER2 ADC
+her2-directed therapy,HER2-directed therapy
+her2-targeted therapy,HER2-directed therapy
+anti-her2 therapy,HER2-directed therapy
+anti-her2 treatment,HER2-directed therapy
+her2 targeted therapy,HER2-directed therapy
+her2 tki,HER2 tyrosine kinase inhibitor
+trop2-directed adc,TROP2-directed ADC
+trop-2 directed adc,TROP2-directed ADC
+trop2 adc,TROP2-directed ADC
+trop-2 adc,TROP2-directed ADC
+anti-trop2 adc,TROP2-directed ADC
+anti-trop-2,TROP2-directed ADC
+trop-2-directed antibody-drug conjugate,TROP2-directed ADC
+trop2-directed antibody-drug conjugate,TROP2-directed ADC
+topoisomerase i inhibitor,Topoisomerase I inhibitor payload ADC
+topoisomerase 1 inhibitor,Topoisomerase I inhibitor payload ADC
+antibody-drug conjugate,Antibody-drug conjugate
+antibody drug conjugate,Antibody-drug conjugate
+adcs,Antibody-drug conjugate
+cdk4/6 inhibitor,CDK4/6 inhibitor
+cdk 4/6 inhibitor,CDK4/6 inhibitor
+cdk4/6i,CDK4/6 inhibitor
+pi3k inhibitor,PI3K inhibitor
+akt inhibitor,AKT inhibitor
+mtor inhibitor,mTOR inhibitor
+parp inhibitor,PARP inhibitor
+parpi,PARP inhibitor
+aromatase inhibitor,Aromatase inhibitor
+oral serd,Oral SERD
+selective estrogen receptor degrader,SERD
+egfr tki,EGFR TKI
+egfr-tki,EGFR TKI
+egfr tyrosine kinase inhibitor,EGFR TKI
+egfr inhibitor,EGFR TKI
+third-generation egfr,3rd-gen EGFR TKI
+3rd generation egfr,3rd-gen EGFR TKI
+third generation egfr,3rd-gen EGFR TKI
+3rd-generation egfr,3rd-gen EGFR TKI
+alk inhibitor,ALK inhibitor
+alk tki,ALK inhibitor
+ros1 inhibitor,ROS1 inhibitor
+kras g12c inhibitor,KRAS G12C inhibitor
+g12c inhibitor,KRAS G12C inhibitor
+met inhibitor,MET inhibitor
+ret inhibitor,RET inhibitor
+braf inhibitor,BRAF inhibitor
+mek inhibitor,MEK inhibitor
+immune checkpoint inhibitor,Immune checkpoint inhibitor
+checkpoint inhibitor,Immune checkpoint inhibitor
+immune checkpoint blockade,Immune checkpoint inhibitor
+anti-pd-1,PD-1 inhibitor
+anti-pd1,PD-1 inhibitor
+pd-1 inhibitor,PD-1 inhibitor
+anti-pd-l1,PD-L1 inhibitor
+pd-l1 inhibitor,PD-L1 inhibitor
+anti-pd-1/pd-l1,Immune checkpoint inhibitor
+anti-pd-(l)1,Immune checkpoint inhibitor
+pd-1/pd-l1 inhibitor,Immune checkpoint inhibitor
+anti-ctla-4,CTLA-4 inhibitor
+ctla-4 inhibitor,CTLA-4 inhibitor
+taxane,Taxane
+anthracycline,Anthracycline
+platinum-based chemotherapy,Platinum agent
+platinum-based,Platinum agent
+platinum,Platinum agent

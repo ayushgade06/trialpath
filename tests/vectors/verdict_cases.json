@@ -1,0 +1,599 @@
+{
+ "criteria": [
+  {
+   "name": "prior exclusion with path violates",
+   "rows": [
+    {
+     "rule": "EXCLUDES_PRIOR",
+     "params": {
+      "confidence": 0.9
+     },
+     "target": "Anti-HER2 ADC",
+     "fact": null,
+     "path": [
+      "Mom",
+      "trastuzumab emtansine",
+      "Anti-HER2 ADC",
+      "NCT1-E3"
+     ]
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "prior exclusion without path satisfied",
+   "rows": [
+    {
+     "rule": "EXCLUDES_PRIOR",
+     "params": {
+      "confidence": 0.9
+     },
+     "target": "Anti-HER2 ADC",
+     "fact": null,
+     "path": null
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "low-confidence prior exclusion only unknown",
+   "rows": [
+    {
+     "rule": "EXCLUDES_PRIOR",
+     "params": {
+      "confidence": 0.6
+     },
+     "target": "Anti-HER2 ADC",
+     "fact": null,
+     "path": [
+      "Mom",
+      "trastuzumab emtansine",
+      "Anti-HER2 ADC",
+      "NCT1-E3"
+     ]
+    }
+   ],
+   "expected": "UNKNOWN"
+  },
+  {
+   "name": "requires prior: any target path satisfies",
+   "rows": [
+    {
+     "rule": "REQUIRES_PRIOR",
+     "params": {
+      "confidence": 0.9,
+      "any_of": true
+     },
+     "target": "Taxane",
+     "fact": null,
+     "path": null
+    },
+    {
+     "rule": "REQUIRES_PRIOR",
+     "params": {
+      "confidence": 0.9,
+      "any_of": true
+     },
+     "target": "Anthracycline",
+     "fact": null,
+     "path": [
+      "p",
+      "doxorubicin",
+      "Anthracycline",
+      "c"
+     ]
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "requires prior: no path violates",
+   "rows": [
+    {
+     "rule": "REQUIRES_PRIOR",
+     "params": {
+      "confidence": 0.9,
+      "any_of": true
+     },
+     "target": "Taxane",
+     "fact": null,
+     "path": null
+    },
+    {
+     "rule": "REQUIRES_PRIOR",
+     "params": {
+      "confidence": 0.9,
+      "any_of": true
+     },
+     "target": "Anthracycline",
+     "fact": null,
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "requires prior low conf: unknown",
+   "rows": [
+    {
+     "rule": "REQUIRES_PRIOR",
+     "params": {
+      "confidence": 0.6,
+      "any_of": true
+     },
+     "target": "Taxane",
+     "fact": null,
+     "path": null
+    }
+   ],
+   "expected": "UNKNOWN"
+  },
+  {
+   "name": "biomarker missing fact unknown",
+   "rows": [
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive"
+     },
+     "target": "HER2",
+     "fact": null,
+     "path": null
+    }
+   ],
+   "expected": "UNKNOWN"
+  },
+  {
+   "name": "biomarker match",
+   "rows": [
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive"
+     },
+     "target": "HER2",
+     "fact": {
+      "status": "positive"
+     },
+     "path": null
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "biomarker mismatch",
+   "rows": [
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive"
+     },
+     "target": "HER2",
+     "fact": {
+      "status": "negative"
+     },
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "HER2-low satisfies HER2-negative",
+   "rows": [
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "negative"
+     },
+     "target": "HER2",
+     "fact": {
+      "status": "low"
+     },
+     "path": null
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "HER2-negative does not satisfy HER2-low",
+   "rows": [
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "low"
+     },
+     "target": "HER2",
+     "fact": {
+      "status": "negative"
+     },
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "excluded biomarker present",
+   "rows": [
+    {
+     "rule": "EXCLUDES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive"
+     },
+     "target": "EGFR mutation",
+     "fact": {
+      "status": "positive"
+     },
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "excluded biomarker absent",
+   "rows": [
+    {
+     "rule": "EXCLUDES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive"
+     },
+     "target": "EGFR mutation",
+     "fact": {
+      "status": "negative"
+     },
+     "path": null
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "PD-L1 threshold met",
+   "rows": [
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive",
+      "threshold": 50
+     },
+     "target": "PD-L1 expression",
+     "fact": {
+      "status": "positive",
+      "value": 60
+     },
+     "path": null
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "PD-L1 threshold not met",
+   "rows": [
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive",
+      "threshold": 50
+     },
+     "target": "PD-L1 expression",
+     "fact": {
+      "status": "positive",
+      "value": 10
+     },
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "PD-L1 positive without value unknown",
+   "rows": [
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive",
+      "threshold": 50
+     },
+     "target": "PD-L1 expression",
+     "fact": {
+      "status": "positive"
+     },
+     "path": null
+    }
+   ],
+   "expected": "UNKNOWN"
+  },
+  {
+   "name": "ECOG within max",
+   "rows": [
+    {
+     "rule": "CONSTRAINS",
+     "params": {
+      "confidence": 0.9,
+      "max": 1
+     },
+     "target": "ECOG performance status",
+     "fact": {
+      "value": 1
+     },
+     "path": null
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "ECOG above max",
+   "rows": [
+    {
+     "rule": "CONSTRAINS",
+     "params": {
+      "confidence": 0.9,
+      "max": 1
+     },
+     "target": "ECOG performance status",
+     "fact": {
+      "value": 2
+     },
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "lines below min",
+   "rows": [
+    {
+     "rule": "CONSTRAINS",
+     "params": {
+      "confidence": 0.9,
+      "min": 2
+     },
+     "target": "Prior lines of therapy",
+     "fact": {
+      "value": 1
+     },
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "lines in range",
+   "rows": [
+    {
+     "rule": "CONSTRAINS",
+     "params": {
+      "confidence": 0.9,
+      "min": 1,
+      "max": 3
+     },
+     "target": "Prior lines of therapy",
+     "fact": {
+      "value": 2
+     },
+     "path": null
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "active brain mets excluded",
+   "rows": [
+    {
+     "rule": "EXCLUDES_STATE",
+     "params": {
+      "confidence": 0.9,
+      "value": "active"
+     },
+     "target": "Brain metastases",
+     "fact": {
+      "value": "active"
+     },
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "treated stable allowed when only active excluded",
+   "rows": [
+    {
+     "rule": "EXCLUDES_STATE",
+     "params": {
+      "confidence": 0.9,
+      "value": "active"
+     },
+     "target": "Brain metastases",
+     "fact": {
+      "value": "treated_stable"
+     },
+     "path": null
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "treated stable excluded when any excluded",
+   "rows": [
+    {
+     "rule": "EXCLUDES_STATE",
+     "params": {
+      "confidence": 0.9,
+      "value": "any"
+     },
+     "target": "Brain metastases",
+     "fact": {
+      "value": "treated_stable"
+     },
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "no brain mets fine",
+   "rows": [
+    {
+     "rule": "EXCLUDES_STATE",
+     "params": {
+      "confidence": 0.9,
+      "value": "any"
+     },
+     "target": "Brain metastases",
+     "fact": {
+      "value": "none"
+     },
+     "path": null
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "measurable required, have",
+   "rows": [
+    {
+     "rule": "REQUIRES_STATE",
+     "params": {
+      "confidence": 0.9,
+      "value": "yes"
+     },
+     "target": "Measurable disease (RECIST)",
+     "fact": {
+      "value": "yes"
+     },
+     "path": null
+    }
+   ],
+   "expected": "SATISFIED"
+  },
+  {
+   "name": "setting mismatch",
+   "rows": [
+    {
+     "rule": "REQUIRES_STATE",
+     "params": {
+      "confidence": 0.9,
+      "value": "early"
+     },
+     "target": "Disease setting",
+     "fact": {
+      "value": "metastatic"
+     },
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  },
+  {
+   "name": "AND: one unknown + one satisfied -> unknown",
+   "rows": [
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive"
+     },
+     "target": "HER2",
+     "fact": {
+      "status": "positive"
+     },
+     "path": null
+    },
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive"
+     },
+     "target": "Hormone receptor (ER/PR)",
+     "fact": null,
+     "path": null
+    }
+   ],
+   "expected": "UNKNOWN"
+  },
+  {
+   "name": "AND: violation wins over unknown",
+   "rows": [
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive"
+     },
+     "target": "HER2",
+     "fact": {
+      "status": "negative"
+     },
+     "path": null
+    },
+    {
+     "rule": "REQUIRES_BIOMARKER",
+     "params": {
+      "confidence": 0.9,
+      "status": "positive"
+     },
+     "target": "Hormone receptor (ER/PR)",
+     "fact": null,
+     "path": null
+    }
+   ],
+   "expected": "VIOLATED"
+  }
+ ],
+ "verdicts": [
+  {
+   "outcomes": [
+    "SATISFIED",
+    "VIOLATED",
+    "UNKNOWN"
+   ],
+   "fit": true,
+   "expected": "EXCLUDED"
+  },
+  {
+   "outcomes": [
+    "SATISFIED",
+    "UNKNOWN"
+   ],
+   "fit": true,
+   "expected": "NEEDS_INFO"
+  },
+  {
+   "outcomes": [
+    "SATISFIED",
+    "SATISFIED"
+   ],
+   "fit": true,
+   "expected": "LIKELY_ELIGIBLE"
+  },
+  {
+   "outcomes": [
+    "SATISFIED",
+    "SATISFIED"
+   ],
+   "fit": false,
+   "expected": "NEEDS_INFO"
+  },
+  {
+   "outcomes": [],
+   "fit": false,
+   "expected": "NEEDS_INFO"
+  },
+  {
+   "outcomes": [
+    "VIOLATED"
+   ],
+   "fit": false,
+   "expected": "EXCLUDED"
+  }
+ ]
+}

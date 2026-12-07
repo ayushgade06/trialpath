@@ -1,0 +1,10 @@
+{
+  "name": "Rahul (NSCLC, EGFR+)",
+  "note": "Fictional persona. 54, EGFR-mutant metastatic NSCLC progressing on osimertinib.",
+  "age": 54, "sex": "MALE",
+  "conditions": ["D002289"],
+  "drugs": ["osimertinib"],
+  "biomarkers": {"EGFR mutation": "positive", "ALK rearrangement": "negative", "ROS1 rearrangement": "negative"},
+  "ecog": 1, "prior_lines": 1, "setting": "metastatic", "measurable": "yes", "brain_mets": "treated_stable",
+  "city": "Mumbai", "max_km": null
+}

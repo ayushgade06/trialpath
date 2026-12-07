@@ -1,0 +1,23 @@
+{
+  "fetched": {
+    "breast": 2527,
+    "nsclc": 1504
+  },
+  "snapshot_date": "2026-12-07",
+  "store": {
+    "CONSTRAINS->Concept": 3079,
+    "EXCLUDES_BIOMARKER->Biomarker": 765,
+    "EXCLUDES_PRIOR->Drug": 1209,
+    "EXCLUDES_PRIOR->DrugClass": 1473,
+    "EXCLUDES_STATE->Concept": 1125,
+    "REQUIRES_BIOMARKER->Biomarker": 4154,
+    "REQUIRES_PRIOR->Drug": 376,
+    "REQUIRES_PRIOR->DrugClass": 752,
+    "REQUIRES_STATE->Concept": 2895,
+    "trials": 3906,
+    "facilities": 23751,
+    "criteria": 93884,
+    "structured_criteria": 11778
+  },
+  "relate_version": "1.5.0"
+}

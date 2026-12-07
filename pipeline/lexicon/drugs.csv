@@ -1,0 +1,118 @@
+name,classes,synonyms
+paclitaxel,Taxane,taxol
+nab-paclitaxel,Taxane,abraxane|albumin-bound paclitaxel|nab paclitaxel
+docetaxel,Taxane,taxotere
+cabazitaxel,Taxane,jevtana
+doxorubicin,Anthracycline,adriamycin
+liposomal doxorubicin,Anthracycline,doxil|caelyx|pegylated liposomal doxorubicin
+epirubicin,Anthracycline,ellence
+carboplatin,Platinum agent,paraplatin
+cisplatin,Platinum agent,platinol
+oxaliplatin,Platinum agent,eloxatin
+capecitabine,Antimetabolite,xeloda
+gemcitabine,Antimetabolite,gemzar
+pemetrexed,Antimetabolite,alimta
+5-fluorouracil,Antimetabolite,fluorouracil|5-fu
+methotrexate,Antimetabolite,
+vinorelbine,Vinca alkaloid,navelbine
+cyclophosphamide,Alkylating agent,cytoxan
+irinotecan,Topoisomerase inhibitor,camptosar
+topotecan,Topoisomerase inhibitor,hycamtin
+etoposide,Topoisomerase inhibitor,vp-16
+eribulin,Eribulin (microtubule inhibitor),halaven
+trastuzumab,Anti-HER2 monoclonal antibody,herceptin|herzuma|kanjinti|ogivri|trazimera|ontruzant
+pertuzumab,Anti-HER2 monoclonal antibody,perjeta
+margetuximab,Anti-HER2 monoclonal antibody,margenza
+zanidatamab,Anti-HER2 monoclonal antibody,
+trastuzumab emtansine,Anti-HER2 ADC,t-dm1|tdm1|kadcyla|ado-trastuzumab emtansine
+trastuzumab deruxtecan,Anti-HER2 ADC;Topoisomerase I inhibitor payload ADC,t-dxd|tdxd|enhertu|ds-8201|ds-8201a|fam-trastuzumab deruxtecan
+disitamab vedotin,Anti-HER2 ADC,rc48
+trastuzumab rezetecan,Anti-HER2 ADC;Topoisomerase I inhibitor payload ADC,shr-a1811
+lapatinib,HER2 tyrosine kinase inhibitor,tykerb
+neratinib,HER2 tyrosine kinase inhibitor,nerlynx
+tucatinib,HER2 tyrosine kinase inhibitor,tukysa
+pyrotinib,HER2 tyrosine kinase inhibitor,
+sacituzumab govitecan,TROP2-directed ADC;Topoisomerase I inhibitor payload ADC,trodelvy|imMU-132
+datopotamab deruxtecan,TROP2-directed ADC;Topoisomerase I inhibitor payload ADC,dato-dxd|datodxd|ds-1062
+sacituzumab tirumotecan,TROP2-directed ADC;Topoisomerase I inhibitor payload ADC,sac-tmt|mk-2870|sktb264|skb264
+patritumab deruxtecan,Antibody-drug conjugate;Topoisomerase I inhibitor payload ADC,her3-dxd|u3-1402
+telisotuzumab vedotin,Antibody-drug conjugate,teliso-v|abbv-399
+palbociclib,CDK4/6 inhibitor,ibrance
+ribociclib,CDK4/6 inhibitor,kisqali
+abemaciclib,CDK4/6 inhibitor,verzenio|verzenios
+dalpiciclib,CDK4/6 inhibitor,
+alpelisib,PI3K inhibitor,piqray
+inavolisib,PI3K inhibitor,itovebi
+capivasertib,AKT inhibitor,truqap
+everolimus,mTOR inhibitor,afinitor
+olaparib,PARP inhibitor,lynparza
+talazoparib,PARP inhibitor,talzenna
+niraparib,PARP inhibitor,zejula
+letrozole,Aromatase inhibitor,femara
+anastrozole,Aromatase inhibitor,arimidex
+exemestane,Aromatase inhibitor,aromasin
+tamoxifen,SERM,nolvadex
+fulvestrant,SERD,faslodex
+elacestrant,Oral SERD,orserdu
+camizestrant,Oral SERD,azd9833
+imlunestrant,Oral SERD,ly3484356
+giredestrant,Oral SERD,gdc-9545
+vepdegestrant,Oral SERD,arv-471
+goserelin,GnRH agonist,zoladex
+leuprolide,GnRH agonist,leuprorelin|lupron
+gefitinib,1st/2nd-gen EGFR TKI,iressa
+erlotinib,1st/2nd-gen EGFR TKI,tarceva
+afatinib,1st/2nd-gen EGFR TKI,gilotrif
+dacomitinib,1st/2nd-gen EGFR TKI,vizimpro
+icotinib,1st/2nd-gen EGFR TKI,
+osimertinib,3rd-gen EGFR TKI,tagrisso|azd9291
+lazertinib,3rd-gen EGFR TKI,lazcluze
+aumolertinib,3rd-gen EGFR TKI,almonertinib
+furmonertinib,3rd-gen EGFR TKI,alflutinib
+befotertinib,3rd-gen EGFR TKI,
+amivantamab,EGFR-directed antibody;MET inhibitor,rybrevant|jnj-61186372
+cetuximab,EGFR-directed antibody,erbitux
+necitumumab,EGFR-directed antibody,portrazza
+crizotinib,ALK inhibitor;ROS1 inhibitor;MET inhibitor,xalkori
+alectinib,ALK inhibitor,alecensa
+brigatinib,ALK inhibitor,alunbrig
+lorlatinib,ALK inhibitor;ROS1 inhibitor,lorbrena
+ceritinib,ALK inhibitor,zykadia
+ensartinib,ALK inhibitor,
+entrectinib,ROS1 inhibitor;NTRK inhibitor,rozlytrek
+repotrectinib,ROS1 inhibitor;NTRK inhibitor,augtyro
+taletrectinib,ROS1 inhibitor,
+larotrectinib,NTRK inhibitor,vitrakvi
+sotorasib,KRAS G12C inhibitor,lumakras|amg 510|amg510
+adagrasib,KRAS G12C inhibitor,krazati|mrtx849
+divarasib,KRAS G12C inhibitor,gdc-6036
+glecirasib,KRAS G12C inhibitor,
+capmatinib,MET inhibitor,tabrecta
+tepotinib,MET inhibitor,tepmetko
+savolitinib,MET inhibitor,
+selpercatinib,RET inhibitor,retevmo
+pralsetinib,RET inhibitor,gavreto
+dabrafenib,BRAF inhibitor,tafinlar
+encorafenib,BRAF inhibitor,braftovi
+trametinib,MEK inhibitor,mekinist
+binimetinib,MEK inhibitor,mektovi
+bevacizumab,VEGF/VEGFR inhibitor,avastin
+ramucirumab,VEGF/VEGFR inhibitor,cyramza
+anlotinib,VEGF/VEGFR inhibitor,
+pembrolizumab,PD-1 inhibitor,keytruda|mk-3475
+nivolumab,PD-1 inhibitor,opdivo
+cemiplimab,PD-1 inhibitor,libtayo
+dostarlimab,PD-1 inhibitor,jemperli
+tislelizumab,PD-1 inhibitor,
+toripalimab,PD-1 inhibitor,
+sintilimab,PD-1 inhibitor,
+camrelizumab,PD-1 inhibitor,
+serplulimab,PD-1 inhibitor,
+ivonescimab,PD-1 inhibitor;VEGF/VEGFR inhibitor,ak112|smt112
+atezolizumab,PD-L1 inhibitor,tecentriq
+durvalumab,PD-L1 inhibitor,imfinzi
+avelumab,PD-L1 inhibitor,bavencio
+sugemalimab,PD-L1 inhibitor,
+adebrelimab,PD-L1 inhibitor,
+ipilimumab,CTLA-4 inhibitor,yervoy
+tremelimumab,CTLA-4 inhibitor,imjudo

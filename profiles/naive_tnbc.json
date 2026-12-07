@@ -1,0 +1,10 @@
+{
+  "name": "Ana (early TNBC, untreated)",
+  "note": "Fictional persona. 42, newly diagnosed early-stage triple-negative breast cancer, no treatment yet.",
+  "age": 42, "sex": "FEMALE",
+  "conditions": ["D064726"],
+  "drugs": [],
+  "biomarkers": {"HER2": "negative", "Hormone receptor (ER/PR)": "negative"},
+  "ecog": 0, "prior_lines": 0, "setting": "early", "measurable": "yes", "brain_mets": "none",
+  "city": "Boston", "max_km": 300
+}
