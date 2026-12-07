@@ -135,7 +135,7 @@ npx playwright test     # real browser: funnel, drawer, axe WCAG 2 AA, no networ
 
 ## Hosted demo
 
-Not deployed yet. `web/dist` is a static site (relative paths, no server code) and can be served from GitHub Pages.
+**https://ayushgade06.github.io/trialpath/**: built from `web/` and deployed by `.github/workflows/pages.yml` on every push to `main`. The site is static (no server code); the first load downloads ~7 MB and builds the graph in your browser.
 
 ## Agent / MCP setup
 
