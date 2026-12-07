@@ -14,6 +14,9 @@ test("Meera: match, explain, ask next, offline", async ({ page }) => {
   });
   page.on("worker", (w) => w.on("console", (m) => console.log("[worker]", m.text())));
   page.on("console", (m) => m.text().includes("trialpath") && console.log(m.text()));
+  const errors: string[] = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 200)));
+  page.on("pageerror", (e) => errors.push(e.message));
 
   const t0 = Date.now();
   await page.goto("/");
@@ -55,4 +58,5 @@ test("Meera: match, explain, ask next, offline", async ({ page }) => {
 
   expect(external, "no third-party requests").toEqual([]);
   expect(late, "no requests after the graph loaded").toEqual([]);
+  expect(errors, "no console errors (incl. CSP violations)").toEqual([]);
 });
