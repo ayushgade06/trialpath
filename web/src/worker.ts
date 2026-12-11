@@ -23,6 +23,51 @@ async function gunzipJson<T>(url: string): Promise<T> {
   return JSON.parse(text);
 }
 
+/** A real slice of the graph for the load screen: 20 trials and their neighbourhood. `at` is the load
+ *  progress (nodes plus relationships written) at which the screen shows each node and link. */
+function sample(g: GraphPayload) {
+  const CAPS: Record<string, number> = { RECRUITS_AT: 3, TESTS: 2, HAS_CRITERION: 6 };
+  const keyOf: Record<string, string> = {};
+  for (const r of g.rels) { keyOf[r.start] = r.skey; keyOf[r.end] = r.ekey; }
+  const total = Object.values(g.nodes).reduce((n, r) => n + r.length, 0) + g.rels.reduce((n, r) => n + r.rows.length, 0);
+  const out = new Map<string, { type: string; target: string }[]>();
+  for (const r of g.rels) for (const row of r.rows) {
+    const s = `${r.start}:${row.s}`;
+    if (!out.has(s)) out.set(s, []);
+    out.get(s)!.push({ type: r.type, target: `${r.end}:${row.e}` });
+  }
+  const crit = (id: string) => (out.get(id) ?? []).filter((l) => l.type === "HAS_CRITERION").length;
+  const seeds = [...out.keys()].filter((k) => k.startsWith("Trial:")).sort((a, b) => crit(b) - crit(a)).slice(0, 20);
+  // Trial k and its neighbourhood appear at the k-th share of the load, so the picture grows in connected clusters.
+  const step = (k: number) => Math.round(((k + 1) / (seeds.length + 1)) * total);
+  const first = new Map<string, number>(); // node id -> step it first appears at
+  const links: { source: string; target: string; type: string; at: number }[] = [];
+  seeds.forEach((seed, k) => {
+    if (!first.has(seed)) first.set(seed, step(k));
+    let frontier = [seed];
+    for (let depth = 0; depth < 4; depth++) {
+      const next: string[] = [];
+      for (const id of frontier) {
+        const seen: Record<string, number> = {};
+        for (const l of out.get(id) ?? []) {
+          if ((seen[l.type] = (seen[l.type] ?? 0) + 1) > (CAPS[l.type] ?? 8)) continue;
+          links.push({ source: id, target: l.target, type: l.type, at: step(k) });
+          if (!first.has(l.target)) { first.set(l.target, step(k)); next.push(l.target); }
+        }
+      }
+      frontier = next;
+    }
+  });
+  const nodes: { id: string; label: string; name: string; at: number }[] = [];
+  for (const [label, rows] of Object.entries(g.nodes)) for (const row of rows as any[]) {
+    const id = `${label}:${row[keyOf[label]]}`;
+    if (first.has(id)) nodes.push({ id, label, name: String(row.name ?? row.title ?? row.text ?? row[keyOf[label]]).slice(0, 90), at: first.get(id)! });
+  }
+  const have = new Set(nodes.map((n) => n.id));
+  const uniq = new Set<string>();
+  return { nodes, links: links.filter((l) => have.has(l.target) && !uniq.has(l.source + ">" + l.target) && uniq.add(l.source + ">" + l.target)) };
+}
+
 async function boot() {
   const t0 = performance.now();
   await init({ module_or_path: wasmUrl });
@@ -41,6 +86,7 @@ async function boot() {
   const tDl = performance.now();
   const graph = await gunzipJson<GraphPayload>(dataUrl("graph.json.gz"));
   const tLoad = performance.now();
+  post({ type: "sample", ...sample(graph) });
   engine.load(graph, (done, total) => post({ type: "progress", phase: "build", done, total }));
   post({ type: "ready", source, storage, ms: Math.round(performance.now() - t0),
     phases: { init: Math.round(tDl - t0), download: Math.round(tLoad - tDl), build: Math.round(performance.now() - tLoad) } });

@@ -57,18 +57,21 @@ export function Results({ result, diagnosis, onOpen, flashIds, notice, onDismiss
         {radius != null ? `${nf(f.nearby)} have an open site within ${nf(radius)} km.` : "Showing sites anywhere in the world."}{" "}
         Matched in {Math.round(result.ms)} ms on this device.
       </p>
-      <div className="funnel" aria-hidden>
+      <div className="funnel" title={`${nf(f.LIKELY_ELIGIBLE)} likely eligible · ${nf(f.NEEDS_INFO)} need info · ${nf(f.EXCLUDED)} excluded`} aria-hidden>
         <span className="f-ok" style={{ flexGrow: f.LIKELY_ELIGIBLE / total }} />
         <span className="f-ask" style={{ flexGrow: f.NEEDS_INFO / total }} />
         <span className="f-no" style={{ flexGrow: f.EXCLUDED / total }} />
       </div>
-      <div className="funnel-legend">
-        <span>{nf(f.LIKELY_ELIGIBLE)} likely eligible</span><span>{nf(f.NEEDS_INFO)} need info</span><span>{nf(f.EXCLUDED)} excluded</span>
-      </div>
 
-      <div className="tabs" role="tablist" aria-label="Trials by verdict">
+      <div className="tabs" role="tablist" aria-label="Trials by verdict" onKeyDown={(e) => {
+        const order = Object.keys(VERDICT) as Verdict[], d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        const next = order[(order.indexOf(tab) + d + order.length) % order.length];
+        setTab(next); setLimit(PAGE);
+        (e.currentTarget.querySelector(`[data-v="${next}"]`) as HTMLElement)?.focus();
+      }}>
         {(Object.keys(VERDICT) as Verdict[]).map((v) => (
-          <button key={v} role="tab" aria-selected={tab === v} className={`tab ${VERDICT[v].tone}`} onClick={() => { setTab(v); setLimit(PAGE); }}>
+          <button key={v} data-v={v} role="tab" aria-selected={tab === v} tabIndex={tab === v ? 0 : -1} className={`tab ${VERDICT[v].tone}`} onClick={() => { setTab(v); setLimit(PAGE); }}>
             <OutcomeIcon outcome={v} size={16} />{VERDICT[v].label}<span className="count">{nf(f[v])}</span>
           </button>
         ))}

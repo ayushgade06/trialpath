@@ -1,14 +1,21 @@
 // Load screen, the privacy dialog, and the printable discussion sheet.
 import { forwardRef } from "react";
-import { Lock } from "lucide-react";
+import { Lock, Route as RouteIcon } from "lucide-react";
 import type { MatchResult, Profile } from "../lib/engine";
+import type { SampleLink, SampleNode } from "../lib/client";
+import { KINDS, LoadGraph } from "./LoadGraph";
 import { QUESTIONS, VERDICT, fmtKm, nf } from "../lib/vocab";
 
-export function LoadScreen({ phase, done, total, error, store }: { phase: string; done: number; total: number; error: string | null; store?: Record<string, number> }) {
+export function LoadScreen({ phase, done, total, error, store, sample }: {
+  phase: string; done: number; total: number; error: string | null; store?: Record<string, number>;
+  sample: { nodes: SampleNode[]; links: SampleLink[] } | null;
+}) {
   const pct = total ? Math.round((done / total) * 100) : 0;
+  const counts = store ? [store.trials, store.structured_criteria, store.facilities, null] : [];
   return (
     <main className="loading">
-      <div className="loading-card">
+      <div className="loading-copy">
+        <span className="brand"><RouteIcon size={20} aria-hidden /> TrialPath</span>
         <h1>Building the trial graph in this tab</h1>
         <p>
           {store ? `${nf(store.trials)} recruiting breast and lung cancer trials, ${nf(store.facilities)} hospitals and ${nf(store.structured_criteria)} machine-readable eligibility rules` : "Recruiting cancer trials, hospitals and eligibility rules"}{" "}
@@ -17,13 +24,22 @@ export function LoadScreen({ phase, done, total, error, store }: { phase: string
         {error ? (
           <p className="notice" role="alert">The graph could not load: {error}. Reload the page to try again. If it keeps failing, use a current version of Chrome, Edge or Firefox.</p>
         ) : (
-          <>
-            <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Graph loading"><span style={{ width: `${phase === "download" ? 4 : pct}%` }} /></div>
-            <p className="status">{phase === "download" ? "Downloading the snapshot (about 3 MB)…" : phase === "build" ? `${nf(done)} of ${nf(total)} nodes and relationships` : "Starting the database…"}</p>
-            <p className="status">This takes a few seconds on each visit. After that, matching runs without the network.</p>
-          </>
+          <div className="load-progress">
+            <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Graph loading"><span style={{ transform: `scaleX(${phase === "download" ? 0.04 : pct / 100})` }} /></div>
+            <p className="status">
+              <span>{phase === "download" ? "Downloading the snapshot, about 3 MB" : phase === "build" ? `${nf(done)} of ${nf(total)} nodes and relationships` : "Starting the database"}</span>
+              <span className="mono">{pct}%</span>
+            </p>
+          </div>
         )}
+        <ul className="legend">
+          {KINDS.map((k, i) => (
+            <li key={k.label}><span className="swatch" style={{ background: k.color }} /><span className="mono">{counts[i] != null ? nf(counts[i]!) : ""}</span>{k.name}</li>
+          ))}
+        </ul>
+        <p className="status">The picture is 20 real trials from the snapshot and what they link to, added as the load progresses. After this, matching runs without the network.</p>
       </div>
+      {sample ? <LoadGraph nodes={sample.nodes} links={sample.links} done={phase === "build" ? done : 0} /> : <div className="load-graph" />}
     </main>
   );
 }

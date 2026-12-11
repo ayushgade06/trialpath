@@ -11,12 +11,13 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@relate/relate-wasm": "1.5.0",
     "lucide-react": "^1.88.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-force-graph-2d": "^1.29.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

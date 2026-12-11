@@ -109,6 +109,7 @@ export function ProfilePanel({ meta, profile, personaId, onChange, onPersona, sa
         </section>
       )}
 
+      <h2 className="group">Patient and diagnosis</h2>
       <section className="field">
         <label htmlFor="dx">Diagnosis</label>
         <select id="dx" className="input" value={profile.conditions[0] ?? ""} onChange={(e) => set("conditions", [e.target.value])}>
@@ -145,6 +146,7 @@ export function ProfilePanel({ meta, profile, personaId, onChange, onPersona, sa
         <p className="hint">"?" means not tested or not known. Unknowns become questions, never guesses.</p>
       </section>
 
+      <h2 className="group">Treatment and health</h2>
       <DrugPicker meta={meta} value={profile.drugs ?? []} onChange={(v) => set("drugs", v)} />
 
       <div className="row2">
@@ -174,6 +176,7 @@ export function ProfilePanel({ meta, profile, personaId, onChange, onPersona, sa
         <Seg label="Measurable disease" value={profile.measurable ?? null} options={[["yes", "Yes"], ["no", "No"], [null, "?"]]} onChange={(v) => set("measurable", v)} />
       </section>
 
+      <h2 className="group">Where to look</h2>
       <div className="row2">
         <div className="field">
           <label htmlFor="city">Nearest city</label>

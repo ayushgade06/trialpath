@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Route as RouteIcon, Lock } from "lucide-react";
-import { Client, type BootEvent } from "./lib/client";
+import { Client, type BootEvent, type SampleLink, type SampleNode } from "./lib/client";
 import type { MatchResult, Profile } from "./lib/engine";
 import { PERSONAS } from "./lib/vocab";
 import { ProfilePanel, type Meta } from "./components/ProfilePanel";
@@ -9,13 +9,14 @@ import { Questions } from "./components/Questions";
 import { TrialDrawer } from "./components/TrialDrawer";
 import { AboutDialog, LoadScreen, PrintSheet } from "./components/Screens";
 
-type Boot = { phase: string; done: number; total: number; error: string | null; ready: boolean; storage: string };
+type Boot = { phase: string; done: number; total: number; error: string | null; ready: boolean; storage: string; sample: { nodes: SampleNode[]; links: SampleLink[] } | null };
 
 export function App() {
-  const [boot, setBoot] = useState<Boot>({ phase: "start", done: 0, total: 0, error: null, ready: false, storage: "memory" });
+  const [boot, setBoot] = useState<Boot>({ phase: "start", done: 0, total: 0, error: null, ready: false, storage: "memory", sample: null });
   const client = useMemo(() => new Client((e: BootEvent) => {
     if (e.type === "progress") setBoot((b) => ({ ...b, phase: e.phase, done: e.done, total: e.total }));
     if (e.type === "ready") { (window as any).__trialpathBoot = e.phases; setBoot((b) => ({ ...b, ready: true, storage: e.storage })); }
+    if (e.type === "sample") setBoot((b) => ({ ...b, sample: { nodes: e.nodes, links: e.links } }));
     if (e.type === "fatal") setBoot((b) => ({ ...b, error: e.error }));
   }), []);
   const [meta, setMeta] = useState<Meta | null>(null);
@@ -85,7 +86,7 @@ export function App() {
 
   const diagnosis = meta?.conditions.find((c) => c.cid === profile.conditions[0])?.name ?? "this cancer";
 
-  if (!boot.ready || !meta) return <LoadScreen phase={boot.phase} done={boot.done} total={boot.total} error={boot.error} store={meta?.store} />;
+  if (!boot.ready || !meta) return <LoadScreen phase={boot.phase} done={boot.done} total={boot.total} error={boot.error} store={meta?.store} sample={boot.sample} />;
 
   return (
     <>

@@ -1,9 +1,12 @@
 // Promise RPC to the database worker.
 import type { MatchResult, Profile, TrialResult } from "./engine";
 
+export type SampleNode = { id: string; label: string; name: string; at: number };
+export type SampleLink = { source: string; target: string; type: string; at: number };
 export type BootEvent =
   | { type: "progress"; phase: "download" | "build"; done: number; total: number }
   | { type: "ready"; source: "cache" | "fresh"; storage: "opfs" | "memory"; ms: number; phases: Record<string, number> }
+  | { type: "sample"; nodes: SampleNode[]; links: SampleLink[] }
   | { type: "eligibility-ready" }
   | { type: "fatal"; error: string };
 
